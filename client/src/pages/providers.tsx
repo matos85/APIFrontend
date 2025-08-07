@@ -27,8 +27,8 @@ export default function Providers() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/providers'] });
       toast({
-        title: "Success",
-        description: "Provider deleted successfully",
+        title: "Успешно",
+        description: "Поставщик успешно удален",
       });
     },
     onError: () => {

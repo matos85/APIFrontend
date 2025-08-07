@@ -52,8 +52,8 @@ export default function Invoices() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/invoices'] });
       toast({
-        title: "Success",
-        description: "Invoice deleted successfully",
+        title: "Успешно",
+        description: "Счет успешно удален",
       });
     },
     onError: () => {
@@ -208,16 +208,16 @@ export default function Invoices() {
   return (
     <>
       <Header
-        title="Invoices Management"
-        description="Manage customer invoices and billing statements"
-        searchPlaceholder="Search invoices..."
+        title="Управление счетами"
+        description="Управление счетами клиентов и расчетными документами"
+        searchPlaceholder="Поиск счетов..."
         searchValue={searchValue}
         onSearchChange={setSearchValue}
         onAddClick={() => {
           setEditingInvoice(null);
           setIsModalOpen(true);
         }}
-        addButtonText="Add Invoice"
+        addButtonText="Добавить счет"
       />
       
       <div className="flex-1 overflow-auto p-6">

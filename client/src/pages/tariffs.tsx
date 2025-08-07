@@ -32,8 +32,8 @@ export default function Tariffs() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/tariffs'] });
       toast({
-        title: "Success",
-        description: "Tariff deleted successfully",
+        title: "Успешно",
+        description: "Тариф успешно удален",
       });
     },
     onError: () => {
@@ -180,16 +180,16 @@ export default function Tariffs() {
   return (
     <>
       <Header
-        title="Tariffs Management"
-        description="Manage utility tariffs and pricing structures"
-        searchPlaceholder="Search tariffs..."
+        title="Управление тарифами"
+        description="Управление тарифами на коммунальные услуги и ценовыми структурами"
+        searchPlaceholder="Поиск тарифов..."
         searchValue={searchValue}
         onSearchChange={setSearchValue}
         onAddClick={() => {
           setEditingTariff(null);
           setIsModalOpen(true);
         }}
-        addButtonText="Add Tariff"
+        addButtonText="Добавить тариф"
       />
       
       <div className="flex-1 overflow-auto p-6">

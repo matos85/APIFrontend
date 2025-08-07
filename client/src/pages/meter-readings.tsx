@@ -45,8 +45,8 @@ export default function MeterReadings() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/meter-readings'] });
       toast({
-        title: "Success",
-        description: "Meter reading deleted successfully",
+        title: "Успешно",
+        description: "Показание счетчика успешно удалено",
       });
     },
     onError: () => {

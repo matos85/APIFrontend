@@ -68,14 +68,14 @@ export default function Services() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/services'] });
       toast({
-        title: "Success",
-        description: "Service deleted successfully",
+        title: "Успешно",
+        description: "Услуга успешно удалена",
       });
     },
     onError: () => {
       toast({
-        title: "Error",
-        description: "Failed to delete service",
+        title: "Ошибка",
+        description: "Не удалось удалить услугу",
         variant: "destructive",
       });
     },
@@ -84,7 +84,7 @@ export default function Services() {
   const columns: Column<Service>[] = [
     {
       key: 'name',
-      label: 'Service',
+      label: 'Услуга',
       sortable: true,
       render: (_, service) => (
         <div className="flex items-center">
@@ -100,41 +100,41 @@ export default function Services() {
     },
     {
       key: 'type',
-      label: 'Type',
+      label: 'Тип',
       sortable: true,
       render: (type) => (
         <Badge className={`${getServiceTypeColor(type)} px-2.5 py-0.5 rounded-full text-xs font-medium`}>
-          {type}
+          {type === 'electricity' ? 'Электричество' : type === 'water' ? 'Вода' : type === 'gas' ? 'Газ' : type === 'heating' ? 'Отопление' : type}
         </Badge>
       ),
     },
     {
       key: 'status',
-      label: 'Status',
+      label: 'Статус',
       sortable: true,
       render: (status) => (
         <Badge className={`${getStatusColor(status)} px-2.5 py-0.5 rounded-full text-xs font-medium`}>
-          {status}
+          {status === 'active' ? 'Активная' : status === 'inactive' ? 'Неактивная' : status === 'pending' ? 'В ожидании' : status}
         </Badge>
       ),
     },
     {
       key: 'baseRate',
-      label: 'Base Rate',
+      label: 'Базовый тариф',
       sortable: true,
       render: (baseRate, service) => (
         <span className="text-sm text-secondary-800">
-          ${baseRate}/{service.unit}
+          ₽{baseRate}/{service.unit}
         </span>
       ),
     },
     {
       key: 'createdAt',
-      label: 'Created',
+      label: 'Создана',
       sortable: true,
       render: (createdAt) => (
         <span className="text-sm text-secondary-500">
-          {new Date(createdAt).toLocaleDateString()}
+          {new Date(createdAt).toLocaleDateString('ru-RU')}
         </span>
       ),
     },
@@ -152,21 +152,21 @@ export default function Services() {
   };
 
   const handleDelete = (service: Service) => {
-    if (window.confirm(`Are you sure you want to delete "${service.name}"?`)) {
+    if (window.confirm(`Вы уверены, что хотите удалить услугу "${service.name}"?`)) {
       deleteMutation.mutate(service.id);
     }
   };
 
   const actions = (service: Service) => (
     <div className="flex items-center justify-end space-x-2">
-      <Button variant="ghost" size="sm" title="View">
+      <Button variant="ghost" size="sm" title="Просмотр">
         <Eye className="w-4 h-4 text-primary-600" />
       </Button>
       <Button
         variant="ghost"
         size="sm"
         onClick={() => handleEdit(service)}
-        title="Edit"
+        title="Редактировать"
       >
         <Edit className="w-4 h-4 text-secondary-600" />
       </Button>
@@ -174,7 +174,7 @@ export default function Services() {
         variant="ghost"
         size="sm"
         onClick={() => handleDelete(service)}
-        title="Delete"
+        title="Удалить"
       >
         <Trash2 className="w-4 h-4 text-red-600" />
       </Button>
@@ -184,21 +184,21 @@ export default function Services() {
   return (
     <>
       <Header
-        title="Services Management"
-        description="Manage utility services and their configurations"
-        searchPlaceholder="Search services..."
+        title="Управление услугами"
+        description="Управление коммунальными услугами и их конфигурациями"
+        searchPlaceholder="Поиск услуг..."
         searchValue={searchValue}
         onSearchChange={setSearchValue}
         onAddClick={() => {
           setEditingService(null);
           setIsModalOpen(true);
         }}
-        addButtonText="Add Service"
+        addButtonText="Добавить услугу"
       />
       
       <div className="flex-1 overflow-auto p-6">
         <DataTable
-          title="Services List"
+          title="Список услуг"
           columns={columns}
           data={filteredServices}
           loading={isLoading}

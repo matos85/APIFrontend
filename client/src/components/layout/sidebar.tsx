@@ -16,21 +16,21 @@ import { cn } from "@/lib/utils";
 
 const navigationItems = [
   {
-    section: "Management",
+    section: "Управление",
     items: [
-      { path: "/services", name: "Services", icon: Settings, count: 12 },
-      { path: "/providers", name: "Providers", icon: Building, count: 8 },
-      { path: "/billing-periods", name: "Billing Periods", icon: Calendar, count: 24 },
-      { path: "/meters", name: "Meters", icon: Gauge, count: 156 },
-      { path: "/meter-readings", name: "Meter Readings", icon: TrendingUp, count: 1200 },
+      { path: "/services", name: "Услуги", icon: Settings, count: 12 },
+      { path: "/providers", name: "Поставщики", icon: Building, count: 8 },
+      { path: "/billing-periods", name: "Расчетные периоды", icon: Calendar, count: 24 },
+      { path: "/meters", name: "Счетчики", icon: Gauge, count: 156 },
+      { path: "/meter-readings", name: "Показания счетчиков", icon: TrendingUp, count: 1200 },
     ]
   },
   {
-    section: "Financial",
+    section: "Финансы",
     items: [
-      { path: "/tariffs", name: "Tariffs", icon: Tags, count: 32 },
-      { path: "/payments", name: "Payments", icon: CreditCard, count: 892 },
-      { path: "/invoices", name: "Invoices", icon: FileText, count: 543 },
+      { path: "/tariffs", name: "Тарифы", icon: Tags, count: 32 },
+      { path: "/payments", name: "Платежи", icon: CreditCard, count: 892 },
+      { path: "/invoices", name: "Счета", icon: FileText, count: 543 },
     ]
   }
 ];
@@ -48,8 +48,8 @@ export function Sidebar() {
               <Zap className="text-white text-lg" />
             </div>
             <div>
-              <h1 className="text-xl font-semibold text-secondary-800">UtilityBill Pro</h1>
-              <p className="text-sm text-secondary-500">Admin Dashboard</p>
+              <h1 className="text-xl font-semibold text-secondary-800">КоммунальныеУслуги Pro</h1>
+              <p className="text-sm text-secondary-500">Панель администратора</p>
             </div>
           </div>
         </Link>

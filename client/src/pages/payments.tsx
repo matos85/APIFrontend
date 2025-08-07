@@ -62,8 +62,8 @@ export default function Payments() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/payments'] });
       toast({
-        title: "Success",
-        description: "Payment deleted successfully",
+        title: "Успешно",
+        description: "Платеж успешно удален",
       });
     },
     onError: () => {
@@ -204,16 +204,16 @@ export default function Payments() {
   return (
     <>
       <Header
-        title="Payments Management"
-        description="Manage customer payments and transaction records"
-        searchPlaceholder="Search payments..."
+        title="Управление платежами"
+        description="Управление платежами клиентов и записями транзакций"
+        searchPlaceholder="Поиск платежей..."
         searchValue={searchValue}
         onSearchChange={setSearchValue}
         onAddClick={() => {
           setEditingPayment(null);
           setIsModalOpen(true);
         }}
-        addButtonText="Add Payment"
+        addButtonText="Добавить платеж"
       />
       
       <div className="flex-1 overflow-auto p-6">

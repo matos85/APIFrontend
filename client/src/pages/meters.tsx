@@ -50,8 +50,8 @@ export default function Meters() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/meters'] });
       toast({
-        title: "Success",
-        description: "Meter deleted successfully",
+        title: "Успешно",
+        description: "Счетчик успешно удален",
       });
     },
     onError: () => {

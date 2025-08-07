@@ -40,8 +40,8 @@ export default function BillingPeriods() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/billing-periods'] });
       toast({
-        title: "Success",
-        description: "Billing period deleted successfully",
+        title: "Успешно",
+        description: "Расчетный период успешно удален",
       });
     },
     onError: () => {
